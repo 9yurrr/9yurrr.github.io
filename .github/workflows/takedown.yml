@@ -1,0 +1,23 @@
+name: takedown
+# 12/30 혜택알림 폐기: 빈 사이트를 배포해 모든 글을 내림. 되살리려면 publish.yml 활성화 후 cmd=build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/takedown.yml"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: publish
+jobs:
+  takedown:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - run: mkdir _site && printf 'User-agent: *\nAllow: /\n' > _site/robots.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
