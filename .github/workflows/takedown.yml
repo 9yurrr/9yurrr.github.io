@@ -16,7 +16,7 @@ jobs:
     environment:
       name: github-pages
     steps:
-      - run: mkdir _site && printf 'User-agent: *\nAllow: /\n' > _site/robots.txt
+      - run: mkdir _site && touch _site/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
